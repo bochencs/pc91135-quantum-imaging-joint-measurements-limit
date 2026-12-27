@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "PC-91135: Asymptotic Equivalence of Joint and Adaptive One-Photon Detection inside an Unknown Annulus"
+message: "If you use this proof or accompanying verification scripts, please cite this repository."
+type: software
+authors:
+  - family-names: Chen
+    given-names: Bo
+    affiliation: "University of Hong Kong"
+repository-code: "https://github.com/bochencs/pc91135-quantum-imaging-joint-measurements-limit"
+date-released: "2026-12-27"

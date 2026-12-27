@@ -1,0 +1,1269 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+
+\title{Asymptotic Equivalence of Joint and Adaptive One-Photon Detection of a Faint Point inside an Unknown Annulus, and Certified Leading Constant}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete affirmative resolution of OpenPhysics Commons problem PC-91135 for detecting a faint point source of weight $\epsilon = 4\cdot 9^{-m}$ at the known center of an arbitrary unknown incoherent scene supported on the annulus $A = \{z \in \mathbb{R}^2 : 1/2 \le |z| \le 1\}$ under a Gaussian point-spread function. Comparing the minimum photon counts $N_{\mathrm{J}}(m)$ (allowing arbitrary joint quantum measurements) and $N_{\mathrm{S}}(m)$ (restricted to adaptive one-photon measurements without quantum memory) needed to achieve worst-case error at most $1/3$, we prove
+\[
+  \lim_{m\to\infty} \frac{N_{\mathrm{S}}(m)}{N_{\mathrm{J}}(m)} = 1.
+\]
+Hence joint quantum measurements cannot save any fixed fraction of the photons required as $m\to\infty$. Furthermore, we identify the exact limiting Poisson experiment governing the rescaled photon counts $a_m N_{\mathrm{J}}(m), a_m N_{\mathrm{S}}(m) \to t_*$ with $a_m = (3/16)^{2m}/(4^m (m!)^2)$, prove that $t_*$ is a computable constant, and rigorously certify the two-sided enclosure $0.40 < t_* < 0.50$ via exact polynomial positivity and 128-bit Arb interval arithmetic (\texttt{scripts/dual.py}, \texttt{scripts/bounds.py}).
+\end{abstract}
+\tableofcontents
+\newpage
+\section{Asymptotic Equivalence of Joint and Separate Photon Counts ($N_{\mathrm{S}}(m)/N_{\mathrm{J}}(m) \to 1$)}
+
+For OpenPhysics Commons problem PC-91135, we prove
+\[
+                 \lim_{m\to\infty} N_{\rm S}(m)/N_{\rm J}(m)=1 .
+\]
+The proof compares experiments at finite \(m\) up to errors tending to
+zero. It does not require convergence of either normalized photon count
+separately. In particular it does not infer a minimax statement from
+the information for one prescribed pair of scenes.
+
+\subsection{Radial coordinates and polynomial columns}
+
+Let \(n=2m,\ d=3/16,\ c=5/8\), and write \(x=u^2+v^2\),
+\(I=[1/4,1]=[c-2d,c+2d]\). Define
+\[
+ a=\frac{d^{2m}}{4^m(m!)^2},\quad
+ W=e^{-x},\quad t_j=T_j((x-c)/(2d)),\quad
+ H_j=2t_j\ (j>0),\qquad H_0=1 .
+\]
+Here \(T_j\) are first-kind Chebyshev polynomials. We use
+\(\epsilon=4\,3^{-n}\) and \(t_j(0)=(-1)^j(3^j+3^{-j})/2\).
+The radial probability \(\mu\) is supported in \(I\) under the null,
+and has precisely mass \(\epsilon\) at zero with the rest in \(I\)
+under the alternative. Put \(m_j(\mu)=\int t_j W\,d\mu\).
+The moments through \(n\) are uniformly bounded.
+
+For a joint lower bound use rotationally invariant scenes. For a
+separate upper bound independently randomize each photon by a uniform
+rotation before measuring. This exactly reduces every scene to its
+radial law with independent uniform angles. In circular creation modes
+the two amplitudes become \(\sqrt{x/2}\exp(\pm i\theta)\) by the
+unitary change from Cartesian coordinates. Expanding the two power
+series and averaging the angle leaves orthogonal sectors indexed by
+signed occupation difference. For absolute difference \(\ell\ge0\)
+use one copy if zero and two otherwise. The block is
+\[
+ \rho_\ell(\mu)=\int W x^\ell v_\ell(x)v_\ell(x)^*\,d\mu,\qquad
+ (v_\ell)_j=c_j x^j,\qquad
+ c_j=\frac{2^{-j-\ell/2}}{\sqrt{j!(j+\ell)!}},\quad j\ge0 .
+ \tag{1}
+\]
+Use \(0^0=1\). Throughout, \(j,c_j,b_j,U_j\) refer to a single sector.
+
+Each \(d^jH_j\) is monic with roots in \(I\). Expand
+\(x^k=\sum_{j\le k} R_{kj} d^jH_j\). We have
+\[
+ b_j=c_jd^j,\quad U_{kj}=c_k R_{kj}/c_j,\qquad
+ v_\ell(x)=\sum_{j\ge0} U_j b_j H_j(x),
+ \tag{2}
+\]
+where \(U_j\) is column \(j\). Both \(U\) and \(U^{-1}\) have
+operator norms at most \(e^{1/2}\), uniformly in \(\ell\).
+Indeed \(|(R^{-1})_{kj}|\le {k\choose j}\) by the roots.
+For the actual \(R\), write \(x=c+d(z+z^{-1})\) so
+\(d^jR_{kj}=[z^j]x^k\). The coefficients are nonnegative. In a word
+with exponent \(j\ge0\) designate \(j\) of the positive powers.
+Summing over choices gives the upper bound
+\({k\choose j}d^j(c+2d)^{k-j}={k\choose j}d^j\).
+Multiplication by \(c_k/c_j\) gives the summable bound
+\(2^{-(k-j)}/(k-j)!\) for both triangular matrices. Their inverseness
+holds entrywise, hence on the Hilbert space. The series converges
+uniformly on \(I\cup\{0\}\) for each sector.
+In particular \(D_j=\operatorname{dist}(U_j,\operatorname{span}_{i<j} U_i)\)
+lies between \(e^{-1/2}\) and \(e^{1/2}\).
+
+Use \(G_{ij}=\int W x^\ell H_i H_j\,d\mu\), so
+\(\rho_\ell=U\,\operatorname{diag}(b) G\operatorname{diag}(b) U^*\),
+understood by truncation of (2). If \(\mu\ge\delta\,\omega\) on \(I\),
+where \(\omega\) is the arcsine probability of this interval,
+every finite matrix \(G\) satisfies
+\[
+                         G\ge e^{-1}\delta 4^{-\ell}1 .
+ \tag{3}
+\]
+This follows from Chebyshev orthogonality. We call this assumption
+regularity with parameter \(\delta\).
+
+\subsection{Moment matching and the pilot measurements}
+
+A fixed regular pair \(\zeta_0,\zeta_1\) in the two hypotheses exists
+with identical moments up to \(n-2\), for every sufficiently large \(m\).
+To see this, start with
+\[
+ R_0=-\epsilon\left(1+2\sum_{j=1}^{n-2} t_j(0)t_j\right).
+\]
+Then \(\epsilon\delta_0+e^x R_0\omega\) has those moments zero.
+Write \(I_j=\int e^x t_j\,d\omega\), so that
+\[
+ e^x= I_0+2\sum_{j\ge1}I_j t_j,\qquad
+ I_j=e^c\sum_{p\ge0}\frac{d^{j+2p}}{(j+p)!p!},\qquad
+ I_{j+1}/I_j\le d/(j+1).
+ \tag{4}
+\]
+The series also holds at zero by the Laurent expansion at \(z=-1/3\).
+Set \(R=R_0+b t_{n-1}\), choosing \(b\) so
+\(\sigma=\epsilon\delta_0+e^xR\omega\) has mass zero. By (4),
+\(b=-2\epsilon t_{n-1}(0)+O(1/n)\). Thus
+\[
+ \|R\|_{L^2(\omega)}^2\longrightarrow
+                 8\sum_{j\ge1}9^{-j}=1 .
+\]
+Cauchy--Schwarz bounds the annular variation strictly below two since
+\[
+ \int e^{2x}d\omega=e^{5/4}\sum_{p\ge0}
+       (3/8)^{2p}/(p!)^2<3.999 .
+\]
+For example, sum both series through degree index 12 and bound each
+remaining tail by twice its first term. Thus the positive and negative
+parts of \(\sigma\) have equal mass bounded below one by a fixed amount.
+Add the same remaining multiple of \(\omega\) to each and take the
+positive part for \(\zeta_1\). This yields a regularity constant
+\(\delta_*>0\) independent of \(m\).
+
+For every pair with matching moments through \(n-2\), (4) and total
+mass imply \(\Delta m_{n-1}=O(1/m)\), where \(\Delta\) means
+alternative minus null. More generally, if all moments through \(n-1\)
+have differences whose absolute sum is \(o(1)\), then
+\[
+ \Delta m_n\ge 2(1-e^{-1/4})-o(1).
+ \tag{5}
+\]
+Indeed \(m_n=2\int Wt_m^2 d\mu-m_0\), and the alternative's atom
+alone contributes at least one to that integral.
+
+There is a pilot using \(o(a^{-1})\) separate photons estimating the
+moments through \(n-1\) with sum of absolute errors tending to zero
+in probability uniformly. A polynomial \(p=\sum_{j\le k} p_jH_j\)
+is read by projecting onto the unit vector proportional to
+\((U^{-1})^*\sum_{j\le k}p_j e_j/b_j\) in its sector.
+The measured integral is \(\int W x^\ell p^2 d\mu\) after multiplying
+by the squared norm of that vector before normalization. For bounded
+coefficient norm and bounded integral, the mean absolute error with
+\(M\) photons is at most \(C/(b_k\sqrt M)\) by binomial variance.
+
+In sector zero read \(t_k^2\) and \((t_k\pm t_{k-1})^2\) for
+\(1\le k\le m-1\), with the constant and \(t_1\) moments separately
+from the constant and \(1\pm t_1\). Chebyshev multiplication recovers
+every moment through \(n-2\) using those two base moments.
+Use \(M=\lceil a^{-1}m^{-1/2}/(m-k)^2\rceil\) per measurement, treating
+the base as \(k=1\). Since \(b_m=\sqrt a\) here and
+\(b_{k+1}/b_k=d/(2(k+1))\), even summing the errors including all
+reuses of the base moments gives \(o(1)\).
+Finally read \(x t_{m-1}^2\) in sector one with
+\(\lceil a^{-1}m^{-1/2}\rceil\) photons. Its \(b_{m-1}^2/a=2m/d^2\).
+Using \(x=c+2dt_1\) recovers \(m_{n-1}\) with coefficient \(d/2\).
+All required integrals are uniformly bounded, including the atom.
+
+Round each estimate to a mesh \(m^{-3}\) after clipping to a common
+bounded interval. Choose a deterministic radius \(r_m\downarrow0\)
+with true moment vector in the closed one-norm ball around the rounded
+estimate except with probability \(o(1)\) uniformly, by the preceding
+expectation bound. Call the set of admissible scenes in such a ball
+a cell. These finitely many possible cells are compact for weak
+convergence. If both hypotheses occur in a cell, choose \(\mu_0\)
+maximizing \(m_n\) in the null and \(\mu_1\) minimizing \(m_n\)
+in the alternative.
+
+Fix \(0<\lambda<1/2\) and write
+\(\tau_i=(1-\lambda)\mu_i+\lambda\zeta_i\).
+There is an exact pair \(\nu_i\) in the two hypotheses with
+matching moments through \(n-2\), regularity \(\delta=\lambda\delta_*/2\),
+\(\nu_1=\tau_1\) and
+\[
+                    \nu_0=\tau_0+ e^x R'\omega,\qquad
+                    \|R'\|_{\infty,I}=o(1).
+ \tag{6}
+\]
+To prove this take \(R'=u_0+2\sum_{j=1}^{n-2}u_jt_j+b't_{n-1}\),
+\(u_j=m_j(\tau_1)-m_j(\tau_0)\). Their absolute sum through \(n-1\)
+is \(o(1)\). Set \(b'\) for zero added mass. By (4) applied to
+\(\tau_1-\tau_0\), \(b'=2u_{n-1}+O(1/m)=o(1)\).
+Here and above, the tail after \(n-1\) is controlled using
+\(|u_j|\le C(1+3^{j-n})\) and the factorial ratio in (4).
+All these estimates are uniform over the cells for fixed \(\lambda\).
+
+\subsection{A uniform bound on all omitted angular sectors}
+
+Use the distance \(D(A,B)=\inf\|X-Y\|_2\) between positive trace-class
+operators, over Hilbert--Schmidt factors \(XX^*=A,YY^*=B\) on a common
+enlarged domain. Equivalently these are purifying vectors with their
+Hilbert space distance. Factors of the same operator differ by an
+isometry on their ancillary supports, extendible to a unitary after
+adding unused dimensions. This gives the triangle inequality.
+Squared bounds add on direct sums. Normalized states at distance
+\(D\) have trace distance at most \(D\), by purification, and their
+\(N\)-fold products have distance at most \(\sqrt{N}D\) by taking phases
+for nonnegative inner product and tensoring the purifications.
+
+For two regular scenes with parameter \(\delta\), in any sector,
+\[
+ D(\rho_\ell,\rho_\ell')^2
+ \le C\delta^{-1}4^\ell \sum_{0\le i\le j} b_j^2|\Delta G_{ij}|^2 .
+ \tag{7}
+\]
+To prove this first truncate (2). Set \(B=\operatorname{diag}(b)\)
+and \(S=BGB\), and interpolate the two \(S\)'s linearly.
+Along the segment \(S\ge e^{-1}\delta4^{-\ell} B^2\).
+In an eigenbasis of \(S\) the derivative of its positive square root
+has entries \(\dot S_{ij}/(\sqrt{s_i}+\sqrt{s_j})\).
+Its squared Hilbert--Schmidt norm is bounded by the quadratic form on
+\(\dot S\) of the inverse of left plus right multiplication by \(S\).
+In this last bound substitute the displayed lower matrix bound for
+\(S\), using order reversal of the inverse on the matrix Hilbert space.
+This yields the summands
+\(e\delta^{-1}4^\ell b_i^2 b_j^2|\Delta G_{ij}|^2/(b_i^2+b_j^2)\)
+in the original basis. Integrate and left multiply by \(U\), which
+is bounded. Truncations converge in factor distance by (2), using the
+integral in (1) as the factorization with domain \(L^2(\mu)\).
+
+Now suppose the low moments match through \(n-2\). Write
+\[
+ w=\ell+2j-n,\qquad z=\ell+i+j-n=w-(j-i).
+\]
+Only \(z\ge-1\) contributes. The factorial comparison
+\(j!(j+\ell)!\ge (m!)^2 m^w\) follows by bounding each factorial
+relative to \(m!\), on either side of \(m\). Thus
+\[
+ b_j^2/a\le d^{-\ell}(d/(2m))^w .
+\]
+For \(z=-1\) the sole contributing moment is \(m_{n-1}\), with
+multiplier at most \(2d^\ell\). This gives
+\(|\Delta G_{ij}|\le C d^\ell/m\).
+For \(z\ge0\), set \(r=1/100,\ L=1+(c/d)r+r^2\). Then
+\[
+ |\Delta G_{ij}|\le C d^\ell L^\ell (3/r)^z .
+ \tag{8}
+\]
+Indeed expand \(x^\ell H_iH_j\) in Laurent powers as in (2).
+Reading from the top power down, the coefficients come from
+\(d^\ell(1+(c/d)y+y^2)^\ell\) times at most two factors
+\(1+y^{2k}\), one for each positive index \(k=i,j\).
+They are nonnegative, and only the first \(z+2\) coefficients matter.
+Their sum is bounded by \(4d^\ell L^\ell r^{-(z+1)}\), and
+the corresponding moments are bounded by \(C3^z\) in absolute value.
+The conversion of positive Laurent powers to \(t_j\) costs at most two.
+
+For fixed \(\ell,w\), there is at most one \(j\), and at most
+\(w+2\) choices of \(i\). The terms \(w=-1\) therefore cost
+\(O((4d)^\ell/m)\) in the sum on the right of (7) divided by \(a\),
+apart from the common \(C/\delta\). The terms \(w\ge1\) together cost
+\(O(\theta^\ell/m)\), where \(\theta=4d L^2<1\), by summing
+\(\sum_{w\ge1}(w+2)(C/m)^w\) for large \(m\).
+For \(w=0\) the off-diagonal cost is \(O((4d)^\ell/m^2)\).
+The diagonal costs \(O(\theta^\ell)\). It occurs only when \(\ell\)
+is even, and then at \(k=(n-\ell)/2\). In particular
+\[
+ \sum_{\text{sectors except even } \ell\le h}
+ D(\rho_\ell(\nu_0),\rho_\ell(\nu_1))^2
+             \le C a\,\delta^{-1}(\theta^h+1/m)
+ \tag{9}
+\]
+for any cutoff \(h\), counting sector multiplicities.
+
+Taking all terms for the regular pair \(\zeta_i\) gives
+\(D^2\le C a\), hence \(N_{\rm J}\ge c_0/a\) for some \(c_0>0\).
+The separate measurement of \(t_m^2\) in sector zero from \S2 gives
+\(N_{\rm S}\le C_0/a\) by its constant gap and variance bound.
+This also proves the orders in the problem without relying on an
+unverified joint converse.
+
+\subsection{The remaining quantum experiment}
+
+Keep all even sectors with \(\ell\le h\), counting signs, for fixed
+\(h\) and fixed \(\lambda\). Below \(o(1)\) is uniform over the cells,
+with constants allowed to depend on these fixed choices.
+Write \(k=m-\ell/2\), which is positive for large \(m\).
+Let \(q=H_k+\sum_{i<k}v_i H_i\) minimize
+\(\int W x^\ell q^2 d\nu_0\), and define
+\[
+ g_i=\int W x^\ell q^2 d\nu_i,\quad
+ \gamma_\ell=b_k^2 D_k^2/a,\qquad
+ R_{\ell i}=\gamma_\ell g_i\quad (i=0,1).
+ \tag{10}
+\]
+Here \(i\) denotes the hypothesis, and \(q\) depends on sector and cell.
+By (3) the vector \(v\) has bounded Euclidean norm since \(H_k\)
+itself has bounded integral of its square in (10).
+Moreover \(\gamma_\ell\le e\,d^{-\ell}\) by the factorial estimate.
+Laurent expansion, the low moment equalities and \(\Delta m_{n-1}=O(1/m)\)
+give
+\[
+      g_1-g_0=2d^\ell\Delta m_n+O_{\lambda,h}(1/m).
+ \tag{11}
+\]
+Indeed the monic top Laurent coefficient of \(q\) is one, and the
+next is \(v_{k-1}\). Hence \(R_{\ell1}\ge R_{\ell0}\) for large \(m\).
+In the zero sector \(R_{01}-R_{00}\ge b_*>0\) by (5) and
+\(\gamma_0\ge e^{-1}\). Both zero-sector rates are bounded above by
+a universal constant, independently of \(\lambda,h\) for sufficiently
+large \(m\), by the candidate \(H_m\) for \(g_0\) and (11).
+
+\textbf{Simulation bound.} For \(N a\le C_0\), any joint test on the exact
+pair (6) can be simulated by a randomized test of independent Poisson
+counts of means \(N a R_{\ell i}\) in the retained signed sectors.
+The error in each probability is bounded by
+\[
+               C\sqrt{\theta^h/\delta}+o(1).
+ \tag{12}
+\]
+Here \(C\) is independent of \(\lambda,h\).
+
+For the proof replace omitted blocks by their null states, using (9).
+In each retained block truncate (2) after column \(k\). This costs
+\(O_h(b_k/m)\) in factor distance since
+\(b_{k+s}/b_k\le(C_h/m)^s\) and
+\(\|H_{k+s}\|_{L^2(Wx^\ell\nu_i)}\le C_h 3^s\), including the atom.
+For the remaining polynomial vector write
+\[
+      \sum_{j\le k} U_j b_j H_j
+       = L H_{<k}+b_k U_k q,\qquad
+      L=U_{<k}B_{<k}-b_k U_k v^* .
+\]
+Let \(G=G_{<k,<k}\), the common lower Gram matrix.
+The cross column \(r_i=\int W x^\ell H_{<k} q\,d\nu_i\)
+is zero under the null. Under the alternative only the last entry
+can be nonzero, and its magnitude is \(O_h(1/m)\) by the moment of
+degree \(n-1\). Set \(y_i=G^{-1/2}r_i\).
+An exact horizontal factor of the truncated block is
+\[
+ \left[ F+b_k U_k y_i^*,\
+        b_k U_k\sqrt{g_i-\|y_i\|^2} \right],\qquad F=L G^{1/2}.
+\]
+By (3), replacing this by \([F,b_k U_k\sqrt{g_i}]\) costs
+\(O_{\lambda,h}(b_k/m)\) in Hilbert--Schmidt norm.
+
+Let \(P\) be the orthogonal projection on the span of the older columns
+\(U_{<k}\). In this last factor we may replace the last column by
+\(b_k(1-P)U_k\sqrt{g_i}\) with the same order of \textbf{factor distance}.
+Here the freedom to rotate the ancillary columns is essential.
+Indeed solve
+\[
+   U_{<k}B_{<k}G^{1/2}z=b_k P U_k\sqrt{g_i}.
+\]
+The inverse on this range has norm at most
+\(C_{\lambda,h}/b_{k-1}\), so \(\|z\|\le C_{\lambda,h}/m\).
+Also \(Fz=b_k P U_k\sqrt{g_i}+O_{\lambda,h}(b_k/m)\):
+the correction has norm at most
+\(C b_k\|G^{1/2}v\|\|z\|\), with \(\|G^{1/2}v\|\) bounded by
+the triangle inequality applied to \(q-H_k\).
+Right multiply the factor by the exponential of the skew matrix
+with top right block \(-z\), bottom left block \(z^*\), and zero
+diagonal blocks. The first-order change subtracts \(Fz\) from the
+last column and changes the others by \(O_{\lambda,h}(b_k/m)\)
+in Hilbert--Schmidt norm. All higher terms together cost that same
+order, since the whole first-order change has norm \(O_{\lambda,h}(b_k)\)
+and the generator has norm \(O_{\lambda,h}(1/m)\).
+
+Thus up to the stated factor error we have a common positive operator
+\(A\), from all \(FF^*\) and the omitted blocks, plus the positive sum
+\[
+              \sum_{\text{retained}} a R_{\ell i}\,|u_\ell\rangle
+                          \langle u_\ell|,\qquad
+              u_\ell=(1-P)U_k/D_k .
+\]
+The signs of the angular indices specify distinct copies.
+The trace \(s_i\) of this sum \textbf{including} \(A\) is \(1+o(1)\) by
+the factor error. Normalizing costs at most twice the original
+distance to the true state by the reverse triangle inequality.
+The normalized state has a classical preparation. A rare label has
+probability \(aR_{\ell i}/s_i\), and the complementary label prepares
+\(A/\operatorname{tr}A\). In \(N\) copies the counts suffice to simulate
+all labels by a uniform ordering, independent of the hypothesis.
+For a categorical draw with total rare probability \(p\), replacing its
+rare indicators by independent Poisson variables of the same means
+costs \(O(p^2)\) in total variation by considering totals zero, one
+and higher. The summed error is \(O_{\lambda,h}(Na^2)=o(1)\).
+Removing \(1/s_i\) from the means costs \(o(1)\) by Poisson coupling.
+The tensor distance bound following (7)'s introductory definition
+and (9) now give (12).
+
+\subsection{Separate measurements, monotonicity and the exact error target}
+
+Work in a cell meeting both hypotheses. The following one-photon
+measurement reads (10) with the same factor \(D_k^2\) as in the
+simulation. In each retained sector modify \(u_\ell\) by a vector
+\(z\) in the span of \(U_{<k}\) satisfying
+\[
+          \langle z,U_j\rangle=b_k D_k v_j/b_j,\qquad j<k .
+\]
+The lower bound on singular values from (2) gives a solution with
+\(\|z\|\le C_{\lambda,h}/m\). Project onto the normalization of
+\(u_\ell+z\), and take a common complementary outcome for all
+unselected events. Under any radial law \(\xi\) supported on \(I\)
+and zero with central mass at most \(\epsilon\), its probability is
+\[
+             a\gamma_\ell\int W x^\ell q^2 d\xi+o(a)
+ \tag{13}
+\]
+provided the integral is uniformly bounded. Indeed, before normalization
+the scalar amplitude through \(j<k\) is exactly \(b_kD_k(q-H_k)\).
+Column \(k\) contributes \(b_k(D_k+O_{\lambda,h}(1/m))H_k\).
+The higher columns cost \(O_h(b_k/m)\) in weighted \(L^2\) as in \S4.
+Normalization changes the amplitude by a relative \(O_{\lambda,h}(1/m^2)\).
+
+Given the actual scene \(\mu\), independently replace a photon with
+probability \(\lambda\) by the \textbf{known} null law \(\zeta_0\).
+This only requires sampling from known classical measurement probabilities.
+Write \(\xi=(1-\lambda)\mu+\lambda\zeta_0\).
+Let \(R_\ell(\xi)=\gamma_\ell\int W x^\ell q^2d\xi\).
+On the event of correct pilot coverage the rates satisfy
+\[
+ \begin{array}{ll}
+ R_\ell(\xi)\le R_{\ell0}+o(1) &\text{under the null},\\
+ R_\ell(\xi)\ge R_{\ell1}-C\lambda-o(1) &\text{under the alternative}.
+ \end{array}
+ \tag{14}
+\]
+Here \(C\) is absolute. To check this, first compare \(\mu\) to the
+chosen extremal \(\mu_i\) of its own hypothesis. On expanding
+\(x^\ell q^2\) its Chebyshev coefficients are bounded by
+\(C_{\lambda,h}\) individually, independently of \(m\).
+Indeed the Laurent coefficient vector of \(q\) has bounded two-norm.
+Every convolution coefficient of its square is bounded by
+Cauchy--Schwarz. The nonnegative coefficients of \(x^\ell\) sum to one.
+Thus the first \(n\) moments change the integral by \(o(1)\) in total.
+The final coefficient \(2d^\ell\) is positive and the sign is favorable
+by the choice of extrema. All the resulting integrals are bounded,
+using the uniform bound on the final moment. The adjustment (6) costs
+\(o(1)\) by the bounded \(L^2(\omega)\) norm of \(q\).
+Replacing \(\zeta_1\) by \(\zeta_0\) under the alternative costs at
+most \(C\lambda+o(1)\) in rate: apply the expansion (11) to this
+matching pair with the same \(q\), and use \(\gamma_\ell d^\ell\le e\).
+This proves (14) and the condition for (13).
+
+Take \(N=N_{\rm J}(m)\), so \(c_0\le Na\le C_0\). By (12) the
+two Poisson laws admit a test with both errors at most
+\(1/3+C\sqrt{\theta^h/\delta}+o(1)\).
+Use an increasing test with these bounds. In fact a likelihood ratio
+threshold with randomization at equality maximizes alternative power
+at a prescribed null error by ordering the likelihood ratios.
+It is increasing in all counts by (11), with positive null rates
+by (3). For \(N\) new separate photons use (13) and this same test.
+Their counts differ from independent Poisson counts of means
+\(NaR_\ell(\xi)\) by \(o(1)\) in total variation as in \S4.
+By coupling Poisson increments, monotonicity and (14), both conditional
+errors are bounded by
+\[
+            1/3+ C\sqrt{\theta^h/\delta}
+                  +C(h+1)\lambda+o(1).
+ \tag{15}
+\]
+The bound holds for every scene in this cell. For cells meeting only
+one hypothesis report that hypothesis, and use any answer on empty
+cells.
+
+Here is why (15) suffices for the precise target \(1/3\).
+Fix a budget fraction \(\eta>0\). Use
+\(\lceil\eta N\rceil\) further independent photons with the same
+measurement and replacement. In the Poisson model consider the event
+that the zero sector gives at least \(K\) rare counts. Write
+\(p_i\) for its probabilities at the two reference means
+\(\lceil\eta N\rceil a R_{0i}\).
+By (10)--(11) the means are bounded above and separated by a fixed
+positive gap depending only on \(\eta\), uniformly in the cells for
+large \(m\). Therefore choose a fixed \(K\) with
+\(p_0\le p_1/100\) and \(p_1\ge p_*(\eta)>0\).
+Indeed the null to alternative ratio at any count \(k\ge K\)
+is bounded by \(e^M(1-b/M)^K\) for an upper bound \(M\) and gap
+\(b>0\). The alternative tail at mean \(b\) is positive.
+
+Change an answer of one to zero with probability \(p_1/12\),
+independently. Then override the answer to one on the extra event.
+For the reference laws, at initial errors \(1/3\), the resulting
+errors are bounded respectively by
+\[
+             (1-p_1/12)/3+p_0,\qquad
+             (1-p_1)(1/3+p_1/12).
+\]
+Both are at most \(1/3-p_*/100\). Use the same postprocessing on
+the actual data. The initial errors have the extra terms in (15)
+and the extra event has one-sided errors \(O_\eta(\lambda)+o(1)\)
+by (13)--(14). Conditional independence given the pilot holds for
+each fixed scene. These errors and the pilot failure probability add
+to the displayed bounds.
+
+Finally take \(\lambda\) small and
+\(h=\lceil 3\log(1/\lambda)/|\log\theta|\rceil\).
+Since \(\delta=\lambda\delta_*/2\), the two constant errors in (15)
+and \(O_\eta(\lambda)\) can be made smaller in sum than \(p_*/200\).
+Keep these choices fixed, then take \(m\) large. This gives both
+worst-case errors below \(1/3\). The strategy uses only a pilot,
+classical choices based on its outcome, and one-photon measurements.
+The pilot costs \(o(N)\), so
+\(N_{\rm S}\le(1+\eta)N_{\rm J}+o(N_{\rm J})\).
+The reverse inequality \(N_{\rm J}\le N_{\rm S}\) is immediate.
+Letting \(\eta\) decrease to zero proves the claim.
+
+\subsection{Relation to the proposal}
+
+The proposal by Xinglang Zhang and Zhiqing Cui, issue 9920,
+fixed revision46513092eaea953b224a58a94171,
+local text \S\S4--12, gives
+the angular decomposition, a Chebyshev projection and the order
+bounds using angular factor estimates. Sections 1 and 3 here use
+the same basic ideas. We need both directions of the triangular
+change and a bound isolating every surviving sector for a family
+of exact matches. The cell construction uses a different normalized
+pair. The main additional steps are the conditional least favorable
+pair, removal of the old-column component of each rare amplitude,
+the matching separate readout and the uniform test in \S\S4--5.
+No asymptotic testing result for known scenes is assumed.
+
+\section{Limiting Poisson Experiment and Exact Leading Constant $t_*$}
+
+This extends POISSON, cited as P by
+its equation numbers. The normalization is that of P. Put
+\[
+ n=2m,\qquad d=3/16,\qquad c=5/8,\qquad
+ a_m=\frac{d^{2m}}{4^m(m!)^2}.
+\]
+Both normalized photon budgets converge to the same positive
+finite constant. We give a variational formula independent of \(m\).
+The argument uses the angular estimates, pilot and finite Poisson
+comparisons in P. It does not require convergence of the scenes
+selected by the pilot.
+
+\subsection{Parameters and statement}
+
+Write \(\sigma\) for Haar probability on the circle \(|z|=1\)
+and \(x(z)=c+d(z+z^{-1})\). Use a finite positive measure \(\rho\)
+invariant under conjugation and two complex measures \(\alpha_i\)
+satisfying \(\alpha_i(\overline E)=\overline{\alpha_i(E)}\) for
+Borel sets \(E\), \(i=0,1\). Require
+\[
+ \int e^x\,d\rho=1,\qquad
+ \rho-|\alpha_i|\ge\kappa\sigma\quad(i=0,1),\qquad
+ \int z^{-j} d(\alpha_1-\alpha_0)=-2(-1/3)^j\quad(j\ge1). \tag{C1}
+\]
+Here \(\kappa>0\) may depend on the triple. This class is nonempty
+by \S2 and the regular pair in P \S2. Put
+\[
+   \Delta=2+\int d(\alpha_1-\alpha_0).
+\]
+All these Fourier constraints and \(\Delta\) are real.
+We have \(2-2e^{-1/4}\le\Delta\le 2+2e^{-1/4}\) since
+\(\rho(1)\le e^{-1/4}\), where the argument \(1\) denotes
+integration of the constant function.
+
+For each even \(\ell\ge0\) put
+\[
+ \begin{aligned}
+ g_\ell=\inf_A 2\int x^\ell
+             \left(|A|^2 d\rho+
+                \operatorname{Re}\big[z^{-\ell}A^2d\alpha_0\big]\right),
+ \qquad A(z)=1+\sum_{r=1}^J a_r z^{-r},\quad a_r\in\mathbb R,\\
+ r_{\ell0}=d^{-\ell}g_\ell,\qquad r_{\ell1}=r_{\ell0}+2\Delta .
+ \end{aligned} \tag{C2}                                                     
+\]
+The infimum is over all finite degrees, including zero. By (C1)
+\[
+               r_{\ell0}\ge 2\kappa(4/3)^\ell,\qquad r_{00}\le4. \tag{C3}
+\]
+Use one copy of \(\ell=0\) and two of every positive even \(\ell\).
+For \(h\ge0\), let \(E_h(t)\) be the least possible maximum of the
+two errors for independent Poisson counts of means \(t r_{\ell i}\)
+through \(\ell\le h\) under hypothesis \(i\). Randomization is
+allowed. The finite-coordinate optimum exists by compactness of the
+test functions on a countable sample space and dominated convergence.
+Write \(E_\infty(t)=\inf_h E_h(t)\), retaining the dependence on
+the triple implicitly. Define
+\[
+        t_*=\inf\{t>0:\ \sup_{\text{(C1)}} E_\infty(t)\le1/3\}.
+                                                                  \tag{C4}
+\]
+
+\textbf{Theorem.}
+\[
+          \lim_m a_m N_{\rm J}(m)
+              =\lim_m a_m N_{\rm S}(m)=t_*,\qquad 0<t_*<\infty.
+                                                                  \tag{C5}
+\]
+Formula (C4) is a minimax characterization. We do not evaluate
+its numerical value.
+
+We record three elementary comparisons. Adding independent common
+Poisson counts to both hypotheses can only increase the minimum
+error. The error is continuous in finitely many means by coupling
+their differences. Finally, uniformly under (C1),
+\[
+           0\le E_h(t)-E_\infty(t)
+                        \le C\sqrt{t(3/4)^h/\kappa}.              \tag{C6}
+\]
+Indeed generate all later counts through any larger finite cutoff
+using their null means under either hypothesis. For a pair of
+Poisson means \(u,v\), the sum of the square roots of the products
+of corresponding point probabilities is
+\(\exp(-(\sqrt u-\sqrt v)^2/2)\) by the exponential series.
+These quantities multiply. Cauchy--Schwarz bounds the total variation
+by the square root of the sum of squared root differences of means.
+Use (C3) and the uniform bound on \(\Delta\) and take the infimum.
+In particular any fixed triple gives error tending to \(1/2\) as
+\(t\downarrow0\). The zero-sector count alone gives a uniform error
+below \(1/3\) for all sufficiently large \(t\) by its bounded rates
+and positive rate gap. This proves the claimed range of \(t_*\).
+
+\subsection{Limits of exact pairs}
+
+Take a sequence of pairs as in P with matching weighted moments
+through \(n-2\) and a fixed positive lower bound \(\delta\omega\)
+on the annulus. Lift the annular part weighted by \(e^{-x}\) to
+the symmetric circle measure \(\rho_{i,m}\), splitting equally
+between the two points above \(x\). In particular
+\(\rho_{i,m}\ge\delta e^{-1}\sigma\). Pass to a subsequence so
+\[
+          \rho_{i,m}\rightharpoonup\rho,\qquad
+          z^n\rho_{i,m}\rightharpoonup\alpha_i.                   \tag{C7}
+\]
+The masses are bounded, and the low limits agree by the matched
+moments and vanishing central mass. The oscillatory part of
+\(\delta e^{-1}\sigma\) converges weakly to zero against continuous
+tests, by trigonometric approximation. The remaining positive
+measures dominate the moduli of their oscillatory limits, as is
+seen by continuous tests and the dual definition of total variation.
+Consequently the first two constraints in (C1) hold with
+\(\kappa=\delta e^{-1}\). For \(j\ge2\) fixed, the coefficient at
+\(n-j\) of the annular difference equals
+\[
+         -\epsilon t_{n-j}(0)
+                  =-2(-1/3)^j(1+3^{-2(n-j)}).
+\]
+For \(j=1\) this is true up to \(O(1/m)\) by P (4).
+This proves (C1). Also \(m_n(\nu_1)-m_n(\nu_0)\to\Delta\).
+
+We will use the following limiting normalization in P (10):
+\[
+                          \gamma_\ell\longrightarrow d^{-\ell}
+                    \quad\text{for fixed even }\ell.             \tag{C8}
+\]
+The factorial ratio in \(b_k^2/a_m\), \(k=m-\ell/2\), gives
+\(d^{-\ell}(m!)^2/[(m-\ell/2)!(m+\ell/2)!]\).
+For the distance \(D_k\), translate row and column indices of
+\(U\) by \(-k\) and extend it by identity below \(-k\) on
+\(\ell^2(\mathbb Z)\). These operators and their adjoints converge
+strongly to the convolution with symbol \(u(z)=\exp(cz/2)\)
+and its adjoint. In fact on subdiagonal \(s\ge0\) the entry
+\(U_{j+s,j}\) tends to \((c/2)^s/s!\). In the Laurent coefficient
+in P (2) the words with no negative powers give
+\(\binom{j+s}{s}c^s\) after division by \(d^j\). For fixed \(s\)
+all words containing negative powers cost \(O_s(j^{s-1})\)
+after the same division, since each negative power uses two
+of the \(s\) excess steps. Multiply by \(c_{j+s}/c_j\).
+The common summable subdiagonal bound in P (2) proves both
+strong convergences.
+
+The distances of column zero to all strictly negative columns
+converge as well. For the upper bound take any fixed finite
+combination. For the lower bound near-optimal coefficient vectors
+are bounded in second norm by the uniform inverse bound. Take a
+weak limit on the closed affine subspace of inputs supported on
+indices at most zero with entry one at zero. Strong convergence
+of the adjoints gives weak convergence of their images. The
+limiting distance is the infimum of \(\|uA\|_{L^2(\sigma)}\)
+over negative-power polynomials with constant one. It equals one,
+since \(|u|=|\bar u|\), the constant of \(\bar u A\) is one,
+and \(1/\bar u\) can be approximated by its Taylor truncations.
+Thus \(D_k\to1\), proving (C8).
+
+For the finite null minimization in P (10), use trial polynomials
+\[
+             H_k+\sum_{r=1}^J a_r H_{k-r}
+                      =z^k A+z^{-k}\bar A
+\]
+for fixed \(J<k\). Squaring and applying (C7) gives exactly
+the objective in (C2). Hence for any fixed finite cutoff, every
+subsequential limit of the P rates satisfies
+\[
+       R_{\ell0}^{\rm lim}\le r_{\ell0},\qquad
+       R_{\ell1}^{\rm lim}-R_{\ell0}^{\rm lim}=2\Delta .          \tag{C9}
+\]
+Boundedness for fixed \(\ell\) follows by testing \(H_k\) and
+using P (11), which also proves the second assertion. Thus
+the limiting finite-sector data can simulate the corresponding
+experiment in (C2) by adding common noise.
+
+\subsection{Smoothing the limiting measures}
+
+For every triple in (C1) there are triples with smooth densities
+\(p,h_0,h_1\) relative to \(\sigma\), with the same \(\Delta\),
+satisfying (C1) with \(\kappa/2\), and
+\[
+              \liminf_{\rm smoothing} g_\ell(p,h_0)
+                          \ge g_\ell(\rho,\alpha_0)              \tag{C10}
+\]
+for each fixed even \(\ell\). The one-sided approximation
+is important because larger common count rates make testing harder.
+
+Convolve all three measures with the circle Poisson kernel
+with Fourier multipliers \(s^{|j|}\), \(0<s<1,\ s\uparrow1\).
+This preserves the lower bound on the positive measure minus
+each modulus. Add a real constant \(o(1)\) to the first density
+to restore its normalization. Add to the last density the function
+\[
+       \sum_{j\ge1}(1-s^j)[-2(-1/3)^j]z^j .
+\]
+It is smooth, tends uniformly to zero, has zero mean and restores
+every prescribed Fourier coefficient of the difference. The
+conjugation conditions remain true. The adjustment to the first
+density changes each quadratic objective by a relative \(o(1)\)
+uniformly over all trial polynomials, because before adjustment
+it dominates \(2\kappa\int x^\ell |A|^2d\sigma\).
+
+It remains to check the unadjusted convolution. For a rotation by
+angle \(\phi\) change the trial function to
+\(A'(z)=e^{-i\ell\phi/2}A(e^{i\phi}z)\). This absorbs the phase
+multiplying \(z^{-\ell}\). The ratio
+\(x(e^{i\phi}z)^\ell/x(z)^\ell\) is bounded below by a positive
+function \(b_\ell(\phi)\) tending to one at zero, uniformly in \(z\).
+The integrand inside the original weight is a nonnegative measure
+even for complex coefficients, by \(|\alpha_0|\le\rho\).
+After this lower comparison of weights, the original quadratic
+form on \(A'=A_1+iA_2\), with both polynomials having real
+coefficients, splits into the form for \(A_1\) and the form for
+\(A_2\) with \(-\alpha_0\) in place of \(\alpha_0\). The mixed
+terms integrate to zero by conjugation symmetry. The latter
+form is nonnegative, and the constant of \(A_1\) is
+\(\cos(\ell\phi/2)\). Thus the rotated objective is at least
+\(b_\ell(\phi)\cos^2(\ell\phi/2)g_\ell(\rho,\alpha_0)\).
+Averaging against the approximate identity proves (C10).
+
+\subsection{Recovery by exact finite pairs}
+
+Fix one smooth triple from \S3, so \(p-|h_i|\ge\kappa/2\).
+For this fixed triple and every sufficiently large \(m\), we
+construct valid pairs with the matching moments of P, regularity
+at least \(\kappa/8\), and
+\[
+                         R_{\ell i}\to r_{\ell i}
+                  \quad\text{for each fixed even }\ell.          \tag{C11}
+\]
+Here the right side uses this smooth triple. The lower regularity
+bound does not depend on the degree of smoothing.
+
+First form trial densities for the annular measures weighted by
+\(e^{-x}\), using \(w_i=h_i/p\):
+\[
+ p_{i,m}(z)=p(z)\frac{1-|w_i(z)|^2}{|1-w_i(z)z^{-n}|^2}
+       =p+\sum_{j\ge1}
+       \left(p w_i^j z^{-jn}+p\overline{w_i}^{\,j}z^{jn}\right).
+                                                                  \tag{C12}
+\]
+They are real even functions and at least \((p-|h_i|)/2\).
+The functions \(w_i\) are smooth with norm bounded by a
+triple-dependent constant less than one. For any density \(f\)
+write \([f]_k=\int z^k f\,d\sigma\). On \(0\le k\le n\),
+\[
+        [p_{i,m}]_k=[p]_k+[h_i]_{k-n}+e_{i,m,k},\qquad
+                         \sum_{k=0}^n|e_{i,m,k}|=o(1).           \tag{C13}
+\]
+Indeed after removing the two terms shown, the remaining Fourier
+coefficients use frequencies of magnitude at least \(n\) in
+the fixed coefficient functions of (C12). The sum of the norms
+of their second derivatives is finite, by the geometric bound
+and smoothness. Integrate twice by parts and sum the tails.
+The same expansion gives weak limits \(p\,d\sigma\) and
+\(h_i\,d\sigma\) as in (C7), including tests at fixed
+frequencies above \(n\).
+
+Add a common constant \(o(1)\) to both densities so that the
+first law after multiplication by \(e^x\) has mass one. To the
+second law add the prescribed atom of mass \(\epsilon\) at zero
+in the physical coordinate. For the resulting difference of
+weighted moments \(u_k\), (C13) and (C1) give
+\(\sum_{k=0}^{n-1}|u_k|=o(1)\). Indeed the first-band cancellation
+is exact except for the term of magnitude \(2\cdot3^{-n-k}\)
+from evaluation at zero. Also \(|u_k|\le C(1+3^{k-n})\)
+for \(k\ge n\). Correct the second annular density before
+multiplication by \(e^x\) by adding
+\[
+                   -u_0-2\sum_{j=1}^{n-2} u_j t_j + b t_{n-1}.
+\]
+Here \(t_j=\operatorname{Re} z^j\) on the circle. Choose \(b\)
+to make the second total mass one. By P (4),
+\[
+                   b=-2u_{n-1}
+                      -2\sum_{j\ge n} (I_j/I_{n-1})u_j=o(1).
+\]
+This correction is uniformly \(o(1)\). It preserves the limits in
+(C7), and makes the annular densities at least \(\kappa/8\) for
+large \(m\). Thus their pushforwards after multiplication by \(e^x\)
+and addition of the atom satisfy the required hypotheses exactly.
+
+We next show that minimizing the full polynomials in P (10)
+causes no loss in (C9) for this construction. For fixed \(\ell\)
+reverse the Gram matrix of the final null annular density in the
+basis \(H_k,H_{k-1},\ldots,H_0\), with weight \(x^\ell\).
+Here \(k=m-\ell/2\). Extend this real symmetric matrix by identity
+on the rest of \(\ell^2(\mathbb N_0;\mathbb R)\) and denote it by
+\(Q_m\). The column normalization at \(H_0=1\) stays unchanged.
+By orthogonality, upper and lower density bounds, and \(x\ge1/4\),
+the operators are uniformly bounded above and below by positive
+constants for this fixed triple and \(\ell\).
+
+The matrices converge strongly to the operator of the quadratic
+form in (C2) on the real coefficient sequences. To verify this,
+entrywise convergence on fixed entries follows directly from
+(C7). The changes \(o(1)\) in the densities after (C12) cost
+\(o(1)\) in operator norm by Chebyshev orthogonality. For a fixed
+row \(r\), the entries with \(R\le s\le k\), \(R>r\), use only
+Fourier moments of \(x^\ell p_{0,m}\) at the two frequencies
+\(s-r\) and \(n-\ell-r-s\). Both frequencies are at least \(R-r\)
+and at most \(n-(R-r)\) once \(m\) is large relative to \(R\).
+The endpoint \(s=k\) can have two coincident frequencies with the
+smaller normalization from \(H_0\). Formula (C13) also holds after
+multiplication by \(x^\ell\) using \(x^\ell p,x^\ell h_0\).
+Each frequency arises at most twice in the row. Thus its absolute
+tail sum is bounded by a fixed multiple of the Fourier tails of
+these two smooth functions past \(R-r-1\), plus \(o(1)\).
+This yields convergence in second norm on every fixed column
+and strong convergence by the uniform bound.
+
+The inverse operators converge strongly, by the inverse difference
+identity and uniform coercivity. The finite and infinite minima
+at constant coefficient one are the reciprocals of the zeroth
+diagonal entries of the respective inverses. This follows from
+Cauchy--Schwarz in the quadratic form and testing the inverse
+column after normalization. Finite trial sequences suffice in
+the infinite form by density. Consequently the null minimum in
+P (10) tends to \(g_\ell\). Use (C8), P (11) and the moment
+limit in \S2 to conclude (C11).
+
+\subsection{The extremal photon count}
+
+Let \(t_0=\liminf_m a_m N_{\rm J}(m)\), positive and finite by P \S3.
+Along a subsequence attaining this lower limit take the exact pairs
+of \S4 for any one smoothed triple. For fixed \(h\), P (12) simulates
+the original joint test on that pair by the finite Poisson experiment.
+By (C11) and continuity it gives
+\[
+                E_h(t_0)\le 1/3+C\sqrt{\theta^h/\kappa}
+\]
+for that smoothed triple, with \(\theta<1\) as in P \S3.
+The constant is independent of the degree of smoothing. For the
+original triple take a further subsequence of smoothings so all
+the rates through \(h\) converge. They are bounded for fixed \(h\)
+by testing \(A=1\). By (C10) and the unchanged gap, these limit
+rates are obtained from the original ones by adding nonnegative
+common rates. Hence the same inequality holds for the original
+triple. Taking \(h\to\infty\) shows \(t_0\ge t_*\).
+
+Conversely, take any \(t\) in the set in (C4) and a fixed
+\(0<\lambda<1/2\). Form the pilot cells and the exact pairs
+of P (6), with regularity \(\delta=\lambda\delta_*/2\).
+For each fixed \(h\), the Poisson experiments of P (10) in all
+cells meeting both hypotheses, with time
+\(t_m=a_m\lceil t/a_m\rceil\), have optimal maximum error at most
+\[
+                      1/3+C_t\sqrt{(3/4)^h/\delta}+o(1) .        \tag{C14}
+\]
+Indeed a sequence violating this bound by a fixed amount has
+a subsequence as in \S2, with \(\kappa=\delta e^{-1}\).
+Pass also to convergent rates through \(h\). By (C9) their limiting
+error is at most that of the triple through \(h\), bounded as
+claimed by (C4) and (C6). This contradicts continuity in the
+finite means.
+
+Use P \S5 with \(N=\lceil t/a_m\rceil\) and (C14) in place of (12).
+The likelihood-ratio test can be taken increasing, and P (14)
+adds at most \(C_t(h+1)\lambda+o(1)\) to the errors. The extra
+zero-sector observations at any fixed fraction \(\eta>0\) of
+this budget give a fixed error margin independent of \(\lambda,h\)
+for large \(m\), as in P \S5. Choose \(\lambda\) small with
+\(h=\lceil3\log(1/\lambda)/|\log(3/4)|\rceil\), then \(m\) large.
+The total errors including pilot failure are below \(1/3\).
+This gives \(\limsup_m a_m N_{\rm S}(m)\le(1+\eta)t\).
+Let \(\eta\) decrease to zero and take the infimum in (C4).
+Since \(N_{\rm J}\le N_{\rm S}\), this proves (C5).
+
+\section{Computability and Certified Lower Bound $t_* > 0.40$}
+
+For the variational constant of CONSTANT, we obtain
+\[
+                       0.40<t_*<0.71 .                           \tag{D1}
+\]
+The accompanying interval check uses python-flint
+at 120 bits. Section 5 also shows that the constant is computable
+to arbitrary accuracy. That last procedure can be very expensive.
+
+\subsection{The closed parameter class}
+
+Use the notation of (C1)--(C4). Allow \(\kappa=0\) in (C1).
+This enlargement leaves \(\sup E_\infty(t)\) unchanged at each
+fixed \(t>0\). Indeed mix any enlarged triple with weight
+\(0<\lambda<1\) of a fixed strict triple with parameter
+\(\kappa_*>0\). The new \(g_\ell\) is at least \(1-\lambda\)
+times the old one, by concavity and nonnegativity. Its rate
+difference is the corresponding mixture of the two differences.
+From the old experiment through \(h\), independently retain each
+count with probability \(1-\lambda\) and add independent common
+Poisson noise to match the new null rates. Under the alternative
+the discrepancy in total variation is at most
+\(C_t\lambda(h+1)\), by coupling the missing increments.
+Thus
+\[
+ E_\infty^{\rm new}(t)\ge E_\infty^{\rm old}(t)
+       -C_t\lambda(h+1)-C_t\sqrt{(3/4)^h/(\lambda\kappa_*)}
+\]
+by (C6). Take \(h=\lceil 10\log(1/\lambda)\rceil\) and let
+\(\lambda\downarrow0\).
+
+\subsection{Exact minimum rate difference}
+
+Write \(w=z^{-1}\), \(s=1/3\), \(a=e^{1/2}\), \(b=e^{-5/8}\),
+\(E(w)=\exp(c+2dw)\) and \(K=(\alpha_0-\alpha_1)/2\).
+The physical coordinate obeys \(|E(w)|=e^x\) on the circle.
+For any function analytic on a neighborhood of the closed disk,
+(C1) implies
+\[
+                 \int f(w)\,dK=f(-s)-u f(0),\qquad u=\Delta/2.
+                                                                  \tag{D2}
+\]
+Indeed the nonconstant moments are \((-s)^j\), and
+\(\int dK=1-u\). Since \(|K|\le\rho\), testing \(E\) gives
+\(a-u/b\le1\). Thus the common rate increment \(2\Delta\)
+is at least
+\[
+                      D=4(a-1)b>1.388 .                          \tag{D3}
+\]
+
+In the closed class equality holds for precisely one triple. Set
+\[
+ P_{-s}(w)=\frac{1-s^2}{|1+sw|^2},\qquad
+ M_*(w)=aP_{-s}(w)-(a-1).
+\]
+The density \(M_*\) is positive because \(P_{-s}\ge1/2\) and
+\(a<2\). Take
+\[
+  d\rho=e^{-x}M_*\,d\sigma,\qquad
+  d\alpha_0=-d\alpha_1=dK=M_* E(w)^{-1}d\sigma.                   \tag{D4}
+\]
+The Poisson kernel integrates \(f/E\) at \(-s\), giving (D2)
+and equality in (D3). Conversely equality forces
+\(E\,dK=e^x d\rho\) and \(d\alpha_0=-d\alpha_1=dK\) by equality
+in the modulus bounds. Formula (D2) applied to \(Ef\) determines
+all moments of this positive measure. These are those of \(M_*\).
+We do not assume that the smallest possible increment gives the
+largest testing error.
+
+\subsection{A uniform upper test}
+
+For an arbitrary triple write \(dM=e^x d\rho\), a probability.
+Let \(v=u/b-(a-1)\ge0\) and \(m_1=\int w\,dM\), real by conjugation
+symmetry. For every real \(h\), the modulus constraint and (D2) give
+\[
+  1+2h m_1+h^2=\int |1+hw|^2dM\ \ge\
+  \operatorname{Re}\int (1+hw)^2 E\,dK
+             =1-v-2ha/3+h^2a/9 .
+\]
+The discriminant bound gives, with \(H=1-a/9>0\),
+\[
+                 |m_1+a/3|\le y,\qquad y=\sqrt{Hv}.             \tag{D5}
+\]
+Use the identity \(x=3d|1+sw|^2\). In (C2) take trial functions
+\[
+               A(w)=e^{dw}(1+sw)^{-\ell}F(w)
+\]
+with \(F\) a real-coefficient polynomial with constant one.
+Uniform Taylor approximation permits these trials. The first
+term in the transformed objective for the rate is
+\(2b3^\ell\int |F|^2dM\). The second has absolute value bounded
+by the same quantity. For \(\ell>0\) one may also replace
+\(\alpha_0\) by \(\alpha_1\) for the alternative rate. Indeed
+in (D2) the function \(x^\ell w^\ell A(w)^2\) is analytic in
+\(w\), vanishes at \(-s\) and takes value \(d^\ell\) at zero.
+Its contribution from changing the measure is exactly \(2\Delta\).
+Taking \(F=1-m_1w\) yields
+\[
+ r_{00}\le4b(1-m_1^2),\qquad
+ r_{\ell1}\le 4b3^\ell(1-m_1^2)\quad(\ell\ge2).
+\]
+Independently thin the counts by the factor
+\(D/(2\Delta)=1/(1+v/(a-1))\). By (D5) the thinned null rate at
+zero is at most
+\[
+       \frac{4b(1-(a/3-y)_+^2)}{1+v/(a-1)}\le1.75 .
+\]
+For \(0\le y\le a/3\), subtract the numerator from 1.75 times the
+denominator with \(v=y^2/H\). The resulting quadratic has positive leading coefficient
+and negative discriminant, as checked in bounds.py. For larger \(y\)
+the numerator is constant. The thinned null rate in each copy
+at \(\ell=2\) is at most \(9\cdot1.75-D\). Thus the aggregate rate
+in these two copies is less than 28.73.
+
+By adding common noise at the two orders we can use the fixed
+null rates \(1.75,28.73\). The alternative rates are then larger by
+\(D,2D\), respectively. Denote the resulting counts by \(X,Y\).
+At \(t=0.71\) decide zero with probability
+\[
+                \min(1,\max(0,(3170-633X-100Y)/100)).
+\]
+The rule is decreasing in both counts for decision zero.
+Replacing \(D\) by \(1.388\) in the alternative gives an upper
+bound on its error. The acceptance rule vanishes for \(X\ge6\)
+or \(Y\ge32\). The finite sums in bounds.py give the two errors
+below \(0.33325\) and \(0.33301\), respectively. These inequalities
+are strict and continuous in \(t\), proving the upper bound of (D1).
+
+\subsection{A lower bound from the minimum-increment triple}
+
+For (D4) the transformed objective in \S3 is
+\[
+ 2b3^\ell\int \left(|F|^2+
+        \operatorname{Re}\left[\left(\frac{w+s}{1+sw}\right)^\ell
+                                     F^2\right]\right) M_*\,d\sigma.
+                                                                  \tag{D6}
+\]
+The trial substitution and its inverse are analytic on a
+neighborhood of the closed disk with constant one, so the infimum
+is unchanged. For \(\ell=0\) the integrand in parentheses is
+\(2(\operatorname{Re}F)^2\). Its least integral is
+\(2/\int M_*^{-1}d\sigma\) by Cauchy--Schwarz and approximation
+of the continuous even function proportional to \(M_*^{-1}\)
+by real cosine polynomials of mean one. For positive \(\ell\)
+the second term integrates to \(-(a-1)3^{-\ell}\), by evaluation
+at \(-s\) and zero.
+
+Put
+\[
+ A_0=1+(1-2a)s^2,\quad R=\sqrt{A_0^2-4(a-1)^2s^2},\qquad
+ C_0=(A_0+R)/2,\quad J=\frac{a(1-s^2)/R-1}{a-1}.
+\]
+Here \(J=\int M_*^{-1}d\sigma\), using the elementary integral of
+\(1/(A_0-2(a-1)s\cos\theta)\), which equals \(1/R\) with normalized
+angular measure. This follows also from the geometric series in
+the factorization
+\[
+   M_* = C_0\left|\frac{1-(a-1)sw/C_0}{1+sw}\right|^2 .
+\]
+The squared norm of \(F\) against \(M_*\) therefore has minimum
+\(C_0\). The analytic factor multiplying \(F\) has constant one
+and an analytic reciprocal on the closed disk. It follows that
+\[
+          r_{00}=4b/J,\qquad
+          r_{\ell0}=2b(3^\ell C_0-a+1)\quad(\ell>0).              \tag{D7}
+\]
+
+Use prior probabilities \(0.47,0.53\) and \(t=0.4\). For the
+counts at absolute orders \(0,2,4\), aggregate the two copies at
+each positive order. Conditional splitting is fair under either
+law, so this loses no information. Write \(p,q\) for the two
+likelihoods of a given triple multiplied by their respective
+prior probabilities. For all remaining orders the sum of squared
+root differences of the rates through any cutoff is at most
+\[
+        S=\frac{D^2}{4b(C_0-(a-1)/729)}\frac{9}{8\cdot729}.
+\]
+Indeed each copy costs at most \(D^2/(4r_{\ell0})\) by (D7).
+The remaining laws \(P,Q\) have affinity at least
+\(\exp(-tS/2)\). Consequently the contribution to Bayes error
+from this triple is at least
+\[
+    \sum \min(pP,qQ)\ \ge\
+           \frac{p+q-\sqrt{(p-q)^2+4pq(1-\exp(-tS))}}2 .
+\]
+This is Cauchy--Schwarz on the sum of absolute differences after
+factoring them into sums and differences of square roots.
+The finite sum over \(0\le X<10,\ 0\le Y<20,\ 0\le Z<100\)
+in bounds.py is greater than \(0.3334262\). Omitted triples
+have nonnegative contributions. This proves the lower bound
+uniformly through all cutoffs at least four, also for times
+slightly above \(0.4\) by continuity. Section 1 transfers this
+bound to the original class.
+
+\subsection{Approximation to arbitrary accuracy}
+
+For a fixed positive rational \(t\), write \(R(t)=\sup E_\infty(t)\)
+over the closed class of \S1. The following two finite approximation
+procedures provide arbitrarily close upper and lower bounds.
+
+For upper bounds, impose the moment conditions in stages, retaining
+Fourier moments through order \(4j+4\) at stage \(j\). Use the
+linear conjugation and difference constraints of (C1) through this
+order. Impose positive block Toeplitz moment matrices for the two
+matrix-valued measures
+\[
+                 \begin{pmatrix}\rho&\alpha_i\\
+                       \overline{\alpha_i}&\rho\end{pmatrix}
+\]
+through the available order. These constraints use only rational
+coefficients. Include \(\rho(1)\le1\), with \(1\) again denoting
+the constant function. Approximate the normalization by
+\(\left|\int\sum_{k=0}^s x^k/k!\,d\rho-1\right|\le3/(s+1)!\)
+at all stages \(s\le j\). For even \(\ell\le j\) retain variables
+\(0\le r_{\ell0}\le 4d^{-\ell}\), imposing the upper bounds from
+(C2) for each of a nested finite list of rational trial polynomials
+of degree at most \(j\) and constant one. Exhaust all such polynomials.
+Set \(r_{\ell1}=r_{\ell0}+2\Delta\) exactly. The variables and
+constraints form a compact rational semialgebraic set. Maximize
+\(E_j(t)\) over this set with these rates.
+
+These upper bounds decrease to \(R(t)\). Indeed any sequence of
+maximizers admits a diagonal convergent subsequence. The limiting
+positive Toeplitz conditions give the two nonnegative matrix-valued
+measures. To see this, test each constant vector in the matrix space
+and apply scalar trigonometric polynomial factorization to get
+positivity on all nonnegative trigonometric polynomials. The resulting
+linear functional is bounded by its mass in uniform norm. Extension
+to continuous functions, the measure representation theorem and
+polarization give the assertion. With a common diagonal measure the
+positivity condition is exactly \(|\alpha_i|\le\rho\).
+The limit satisfies normalization and all constraints of (C1)
+with \(\kappa=0\). Each limiting null rate is at most its true
+value by density of the trial polynomials. For a fixed cutoff,
+continuity and addition of common noise bound the limit of the
+maxima by the error for this triple through that cutoff. Take
+the infimum over cutoffs. Conversely every triple is feasible.
+
+For each finite maximization, cover the bounded parameter box by
+a rational mesh and test intersection with the constraint set by
+real quantifier elimination. The change in error from rounding
+rates is bounded by \(t\) times the sum of the absolute changes
+of rates, by coupling. Truncate counts using the known mean
+bounds and Markov's inequality. The randomized minimax test on
+the finite sample space is a linear program, with probabilities
+approximable by rational intervals of arbitrarily small total
+width. Thus the upper bounds can be computed to any error.
+
+For lower bounds enumerate triples with \(\rho\) a positive even
+rational trigonometric polynomial normalized by its \(e^x\)
+integral, \(\alpha_0\) a trigonometric polynomial with rational
+real Fourier coefficients, and
+\[
+       \frac{d(\alpha_1-\alpha_0)}{d\sigma}
+          =-2\sum_{j\ge1}(-1/3)^j z^j+P(z^{-1})
+\]
+with \(P\) any rational real-coefficient polynomial. Require
+a certified rational lower margin \(\kappa>0\) in (C1).
+All densities here are taken relative to \(\sigma\).
+The infinite sum is rational in \(z\). Strict margins can be
+verified by finer meshes using derivative bounds and rational
+bounds on the normalizing integral. Run the checks in parallel
+over the enumeration. For each such triple the operator of the
+quadratic form (C2) is a finite-band Toeplitz matrix plus a
+finite Hankel part, since it uses only the first two densities.
+It is bounded below by \(2\kappa4^{-\ell}I\). Approximate its
+inverse column by finite rational vectors, testing the residual
+in second norm. Dividing the residual by this lower bound controls
+the norm error. Such vectors exist by density. This computes the
+required reciprocals of diagonal inverse entries, hence \(E_h(t)\).
+Subtract the bound in (C6), using the explicit bound on the sum
+of squared root differences from (C3) and \(\Delta\le4\).
+This gives lower bounds approaching \(E_\infty(t)\) for each triple.
+
+These lower bounds approach \(R(t)\). By \S1 it suffices to approximate
+a strict triple. Smooth as in CONSTANT \S3. At each fixed cutoff
+the limiting error cannot decrease by (C10) and addition of common
+noise. The remaining tail has the uniform bound (C6) because the
+margin is preserved up to a factor two. Each smooth triple can
+in turn be approximated in uniform norm of densities by the
+enumerated ones. Use the prescribed positive-frequency coefficients of
+the difference and approximate its remaining
+part. Uniform approximation preserves a positive margin and
+gives convergence of every fixed \(g_\ell\) by comparison of
+the quadratic forms. This proves the claim.
+
+Finally \(R(t)\) is nonincreasing by thinning. At every \(t<t_*\)
+it exceeds \(1/3\), and at every \(t>t_*\) it is strictly below
+\(1/3\). For the latter, start with a smaller time having risk
+at most \(1/3\). Use the additional zero-sector counts as in
+P \S5. The rate difference is uniformly positive and bounded,
+and both zero-sector rates are bounded by (C2). A fixed positive
+improvement therefore works for every triple, even starting
+with a finite-cutoff error arbitrarily close to \(1/3\).
+Searching over rational times and increasing both approximations
+produces arbitrarily short certified brackets around \(t_*\).
+
+\section{Certified Uniform Upper Bound $t_* < 0.50$}
+
+Use the limiting Poisson experiment of CONSTANT and the notation of COMPUTATION \S2. Together with its lower bound, the following estimate gives
+\[
+                          0.40<t_*<0.50.
+\]
+
+\subsection{Three affine envelopes}
+
+Write \(D(v)=4b(a-1+v)\) with \(a=e^{1/2}, b=e^{-5/8}, s=1/3\), and set
+\[
+  dM=e^x d\rho,\qquad dA_i=E(w)d\alpha_i,\quad
+  E(w)=e^{5/8+3w/8},\qquad B(w)=\frac{w+s}{1+sw}.
+\]
+Here \(w=z^{-1}\). Then \(M\) is a probability, \(|A_i|\le M\), and
+\[
+ \int G\,d(A_0-A_1)=2aG(-s)-2(a-1+v)G(0)
+\]
+for every real-coefficient polynomial \(G\), by (D2). In particular \(v\ge0\).
+
+Aggregate counts at orders \(0,2,4\) with multiplicities \(m_\ell=1,2,2\) and denote the aggregate null rates by \(R_\ell\). The corresponding rate gaps are \(m_\ell D(v)\). Use the trial function in COMPUTATION \S3 with \(F(0)=1\). Since \(x=3d|1+sw|^2\), it gives
+\[
+ \frac{R_\ell}{2bm_\ell3^\ell}
+ \le\int |F|^2dM+\operatorname{Re}\int B^\ell F^2dA_0.
+\]
+The analytic moment identity above applies only to the difference of complex measures. Subtract \(G\) from the coefficient of \(A_0\) and add \(G\) against \(A_1\). The triangle inequality gives the bound
+\[
+ \max_{|w|=1} \left(|F|^2+|B^\ell F^2-G|+|G|\right)
+       +2aG(-s)-2(a-1+v)G(0).
+ \tag{1}
+\]
+Using the three polynomial pairs specified in dual.py yields
+\[
+ \begin{aligned}
+ R_0&\le1.281+4.957v,\\
+ R_2&\le14.637+62.556v,\\
+ R_4&\le142.91+587.75v.
+ \end{aligned} \tag{2}
+\]
+The elementary choice \(F=1,G=0\) also gives \(R_\ell\le 2.142 m_\ell3^\ell\).
+
+For reproducibility, the script uses real integer polynomial numerators \(f,g\) for \(F,G\) over \(L=10^6\). The first array in each call lists the nonconstant coefficients of \(f\) starting at degree one. The second array lists all coefficients of \(g\) starting at degree zero. To certify the maximum term in (1) below \(\mathrm{cap}/L\), form
+\[
+ C=L\cdot\mathrm{cap}-|f|^2,\quad H=|(3+w)^\ell|^2,\quad
+ J=|(3w+1)^\ell f^2-L(3+w)^\ell g|^2,\quad K=|Lg|^2.
+\]
+The required inequality is \(C>\sqrt{J/H}+\sqrt K\). It follows by checking positivity of \(C,Y=H(C^2-K)-J,Y^2-4HJK\).
+Each is an integer polynomial in \(y=w+w^{-1}\) by the recurrence for \(w^j+w^{-j}\). On each interval \([j/32,(j+1)/32]\) in \([-2,2]\), substitute
+\(y=(j+(j+1)t)/(32(1+t))\). After clearing the denominator all coefficients are strictly positive and the degree is preserved, including the test at the right endpoint. The remaining exponential constants in (1) are checked by Arb at 128 bits.
+
+\subsection{Finite positive tests}
+
+Partition \(v\in[0,1/4]\) into 125 equal intervals and use one more interval above \(1/4\). In each finite interval take upper null rates from (2) at its right endpoint. In the last interval use the elementary bounds. Add independent common Poisson noise to attain these upper null rates. The alternative is then at least as large coordinatewise as the same null plus \(m_\ell(1.3889+2.141v_{\rm left})\). This comparison preserves the needed error direction for any increasing decision rule for the alternative.
+
+At time \(1/2\) let \(S=40X_0+9X_2+X_4\) for these three counts. For either comparison law with count means \(\mu_j\) and weights \(w_j=40,9,1\), differentiate the probability generating function. Its coefficients satisfy
+\[
+ p_0=e^{-\sum_j\mu_j},\qquad
+ p_n=\frac1n\sum_{j:w_j\le n}w_j\mu_j p_{n-w_j}.
+\]
+Accumulate the two probability series until their combined sum first exceeds one. Accept the null below that count and randomize at the count so the two acceptance probabilities sum to one. The two comparison errors are equal. No tail estimate is needed since acceptance vanishes above the threshold. The largest of the 126 certified errors is below \(0.332645\). Continuity of these finitely many fixed tests in time gives a common time strictly below \(1/2\) with both errors still below \(1/3\). This proves the upper bound.
+
+\begin{thebibliography}{9}
+\bibitem{Tsang2016}
+M.~Tsang, \emph{Subdiffraction incoherent optical imaging via spatial-mode demultiplexing}, arXiv:1608.03211 (2016), \url{https://arxiv.org/abs/1608.03211}.
+
+\bibitem{HuangLupo2021}
+Z.~Huang and C.~Lupo, \emph{Quantum hypothesis testing for exoplanet detection}, arXiv:2106.00488 (2021), \url{https://arxiv.org/abs/2106.00488}.
+
+\bibitem{GraceGuha2021}
+M.~R.~Grace and S.~Guha, \emph{Identifying objects at the quantum limit for super-resolution imaging}, arXiv:2107.00673 (2021), \url{https://arxiv.org/abs/2107.00673}.
+
+\bibitem{Deshler2026}
+N.~Deshler, A.~Warke, M.~R.~Grace, A.~Ashok, and S.~Guha, \emph{Attaining fundamental limits of multiparameter incoherent optical imaging using joint-detection quantum measurements}, arXiv:2608.19524 (2026), \url{https://arxiv.org/abs/2608.19524}.
+
+\bibitem{PC91135}
+OpenPhysics Commons problem PC-091135, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/9920}.
+\end{thebibliography}
+
+\end{document}
