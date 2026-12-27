@@ -490,7 +490,7 @@ Letting \(\eta\) decrease to zero proves the claim.
 
 The proposal by Xinglang Zhang and Zhiqing Cui, issue 9920,
 fixed revision46513092eaea953b224a58a94171,
-[local text](../../public/pc91135-9920-proof.md) §§4–12, gives
+[problem proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/9920) §§4–12, gives
 the angular decomposition, a Chebyshev projection and the order
 bounds using angular factor estimates. Sections 1 and 3 here use
 the same basic ideas. We need both directions of the triangular
